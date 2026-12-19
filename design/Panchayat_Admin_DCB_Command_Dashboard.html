@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRAMA NIDHI — Panchayat Admin DCB Command Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4ec7c2a41638d5db===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8F6F1',
+        'surface': '#FFFFFF',
+        'surface-recessed': '#EFECE4',
+        'border-hairline': '#DDD7CA',
+        'obsidian': '#141615',
+        'on-obsidian': '#F5F2EA',
+        'on-obsidian-muted': '#B5B0A4',
+        'primary': '#124236',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0D3128',
+        'gold-light': '#855E1B',
+        'gold-dark': '#C69F4E',
+        'gold-wash': '#F6F0E1',
+        'on-surface': '#141615',
+        'on-surface-muted': '#4E5552',
+        'tertiary-ink': '#767C79',
+        'success': '#124236',
+        'success-tint': '#E7F2EE',
+        'warning': '#A16207',
+        'warning-tint': '#FEF6E4',
+        'danger': '#9E2A2B',
+        'danger-tint': '#FBECEC',
+      },
+      borderRadius: {
+        'badge': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'eyebrow': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '57px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'eyebrow': ['11px', { lineHeight: '16px', letterSpacing: '0.14em', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '25px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '0em', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Sans+Kannada:wght@400;600&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-gold-wash selection:text-primary">
+  <div class="min-h-screen flex flex-col relative">
+    <!-- Shared Sticky Translucent Alabaster Navbar -->
+    <header class="sticky top-0 z-40 bg-canvas/95 border-b border-border-hairline">
+      <div class="max-w-[1280px] mx-auto px-8 h-16 flex items-center justify-between gap-6">
+        <a href="../citizen-portal-home/CitizenPortalHome.html" class="flex items-center gap-3 shrink-0">
+          <svg class="w-7 h-7 text-primary" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 24h20M6 21h16M8 10v11M14 10v11M20 10v11M4 10l10-6 10 6H4z"></path>
+            <circle cx="14" cy="7" r="1" fill="#855E1B" stroke="none"></circle>
+          </svg>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-semibold tracking-wider text-on-surface">GRAMA NIDHI <span class="text-gold-light">//</span> DIGITAL TAX OS</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 h-full">
+          <a href="../citizen-portal-home/CitizenPortalHome.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-muted hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Citizen Portal</span>
+          </a>
+          <a href="../payment-vault-receipt/PaymentVaultReceipt.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-muted hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Payment Vault</span>
+          </a>
+          <a href="../admin-dcb-dashboard/AdminDcbDashboard.html" class="relative h-full inline-flex items-center font-label text-label-lg text-primary border-b-2 border-primary">
+            <span data-design-text-token="label-lg">Admin Dashboard</span>
+            <span class="ml-1.5 w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+          </a>
+          <a href="../impact-sdg-credits/ImpactSdgCredits.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-muted hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Impact &amp; Credits</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-4 shrink-0">
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center bg-surface-recessed border border-border-hairline rounded-sm p-0.5">
+            <button type="button" class="px-2.5 py-1 rounded-badge font-label text-label-sm bg-surface text-on-surface border border-border-hairline">English</button>
+            <button type="button" class="px-2.5 py-1 rounded-badge font-label text-label-sm text-on-surface-muted hover:text-on-surface" style="font-family: &#39;Noto Sans Kannada&#39;, sans-serif; letter-spacing: 0;">ಕನ್ನಡ</button>
+            <button type="button" class="px-2.5 py-1 rounded-badge font-label text-label-sm text-on-surface-muted hover:text-on-surface" style="font-family: &#39;Noto Sans Devanagari&#39;, sans-serif; letter-spacing: 0;">हिंदी</button>
+          </div>
+          <div class="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 rounded-badge bg-success-tint border border-success/30 text-success">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-mono-sm">Cloud Ledger Synced</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Minimalist Vertical Editorial Index Rail -->
+    <aside aria-label="Section index" class="fixed right-4 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col items-center gap-4 bg-canvas/95 border border-border-hairline rounded-sm px-2 py-3">
+      <a href="#admin-header" class="font-mono text-mono-sm text-gold-light font-semibold border-r-2 border-gold-light pr-2">01</a>
+      <a href="#kpi-row" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface pr-2 transition-colors duration-state-change">02</a>
+      <a href="#dcb-charts" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface pr-2 transition-colors duration-state-change">03</a>
+      <a href="#property-ledger" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface pr-2 transition-colors duration-state-change">04</a>
+    </aside>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 py-10 flex flex-col gap-8">
+      <!-- Executive Governance Header -->
+      <section id="admin-header" class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border-hairline pb-6">
+        <div>
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-light block mb-1">PANCHAYAT REVENUE COMMAND • CHIKKABALLAPUR</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Real-Time Demand, Collection &amp; Balance</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="alert(&#39;Demo ledger reset to initial FY 2026-27 snapshot.&#39;)" class="px-4 py-2.5 rounded-sm bg-transparent text-on-surface border border-border-hairline hover:bg-surface-recessed font-label text-label-lg transition-colors duration-state-change">
+            Reset Demo Data
+          </button>
+          <button type="button" onclick="alert(&#39;New property registration modal ready.&#39;)" class="px-5 py-2.5 rounded-sm bg-primary text-on-primary border border-primary hover:bg-primary-hover hover:border-gold-light font-label text-label-lg transition-colors duration-state-change">
+            + Register Property
+          </button>
+        </div>
+      </section>
+
+      <!-- 4 Porcelain KPI Cards -->
+      <section id="kpi-row" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <article class="bg-surface border border-border-hairline border-t-2 border-t-gold-light rounded-md p-6 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)] flex flex-col justify-between gap-3 h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Total Tax Demand (FY 26–27)</span>
+          <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">₹14,82,400</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Across 642 assessed properties</span>
+        </article>
+
+        <article class="bg-surface border border-border-hairline border-t-2 border-t-primary rounded-md p-6 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)] flex flex-col justify-between gap-3 h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Total Revenue Collected</span>
+          <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">₹11,48,900</p>
+          <div class="w-full h-1.5 bg-surface-recessed rounded-full overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width: 77.5%;"></div>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-border-hairline border-t-2 border-t-danger rounded-md p-6 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)] flex flex-col justify-between gap-3 h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Pending Arrears &amp; Overdue</span>
+          <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-danger tabular-nums">₹3,33,500</p>
+          <span data-design-text-token="label-sm" class="font-mono text-mono-sm text-danger">18 Overdue Defaulters</span>
+        </article>
+
+        <article class="bg-surface border border-border-hairline border-t-2 border-t-gold-light rounded-md p-6 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)] flex flex-col justify-between gap-3 h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Collection Compliance Rate</span>
+          <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">77.5%</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">+14.2% vs. paper register</span>
+        </article>
+      </section>
+
+      <!-- Two Generous Porcelain Chart Cards -->
+      <section id="dcb-charts" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Ward-wise Collected vs Pending Vertical Bar Chart -->
+        <article class="lg:col-span-7 bg-surface border border-border-hairline rounded-md p-7 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)] flex flex-col justify-between gap-6 h-full">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border-hairline pb-4">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">Ward-Wise Collection vs. Pending Arrears</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Chikkaballapur Wards 01–06 (INR in Lakhs)</p>
+            </div>
+            <div class="flex items-center gap-4 text-label-sm font-label">
+              <span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-2.5 h-2.5 rounded-badge bg-primary"></span>Collected</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-2.5 h-2.5 rounded-badge bg-danger"></span>Pending</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-6 gap-4 items-end h-52 pt-4 border-b border-border-hairline pb-2">
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="flex items-end gap-1.5 h-40 w-full justify-center">
+                <div class="w-4 bg-primary rounded-t-badge" style="height: 88%;" title="Collected ₹2.4L"></div>
+                <div class="w-4 bg-danger rounded-t-badge" style="height: 18%;" title="Pending ₹0.4L"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted">W-01</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="flex items-end gap-1.5 h-40 w-full justify-center">
+                <div class="w-4 bg-primary rounded-t-badge" style="height: 76%;" title="Collected ₹2.1L"></div>
+                <div class="w-4 bg-danger rounded-t-badge" style="height: 28%;" title="Pending ₹0.6L"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted">W-02</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="flex items-end gap-1.5 h-40 w-full justify-center">
+                <div class="w-4 bg-primary rounded-t-badge" style="height: 92%;" title="Collected ₹2.6L"></div>
+                <div class="w-4 bg-danger rounded-t-badge" style="height: 12%;" title="Pending ₹0.3L"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted">W-03</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="flex items-end gap-1.5 h-40 w-full justify-center">
+                <div class="w-4 bg-primary rounded-t-badge" style="height: 62%;" title="Collected ₹1.6L"></div>
+                <div class="w-4 bg-danger rounded-t-badge" style="height: 44%;" title="Pending ₹0.9L"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted">W-04</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="flex items-end gap-1.5 h-40 w-full justify-center">
+                <div class="w-4 bg-primary rounded-t-badge" style="height: 72%;" title="Collected ₹1.8L"></div>
+                <div class="w-4 bg-danger rounded-t-badge" style="height: 30%;" title="Pending ₹0.6L"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted">W-05</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="flex items-end gap-1.5 h-40 w-full justify-center">
+                <div class="w-4 bg-primary rounded-t-badge" style="height: 54%;" title="Collected ₹1.0L"></div>
+                <div class="w-4 bg-danger rounded-t-badge" style="height: 35%;" title="Pending ₹0.5L"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted">W-06</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Minimalist Paid / Pending / Overdue Donut Chart -->
+        <article class="lg:col-span-5 bg-surface border border-border-hairline rounded-md p-7 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)] flex flex-col justify-between gap-6 h-full">
+          <div class="border-b border-border-hairline pb-4">
+            <h2 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">Portfolio Compliance Mix</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">642 Registered e-Khata Properties</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-8 py-2">
+            <svg class="w-40 h-40 shrink-0" viewBox="0 0 120 120" aria-label="Paid Pending Overdue Donut">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#EFECE4" stroke-width="14"></circle>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#124236" stroke-width="14" stroke-dasharray="214 276.46" transform="rotate(-90 60 60)"></circle>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#A16207" stroke-width="14" stroke-dasharray="40 276.46" stroke-dashoffset="-214" transform="rotate(-90 60 60)"></circle>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#9E2A2B" stroke-width="14" stroke-dasharray="22.46 276.46" stroke-dashoffset="-254" transform="rotate(-90 60 60)"></circle>
+              <text x="60" y="57" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" font-weight="600" fill="#141615">77.5%</text>
+              <text x="60" y="72" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9" fill="#4E5552">COLLECTED</text>
+            </svg>
+
+            <ul class="flex flex-col gap-3 text-body-sm">
+              <li class="flex items-center justify-between gap-4">
+                <span class="inline-flex items-center gap-2 text-on-surface"><span class="w-2.5 h-2.5 rounded-badge bg-primary"></span>Paid</span>
+                <span class="font-mono tabular-nums text-on-surface font-semibold">498</span>
+              </li>
+              <li class="flex items-center justify-between gap-4">
+                <span class="inline-flex items-center gap-2 text-on-surface"><span class="w-2.5 h-2.5 rounded-badge bg-warning"></span>Pending</span>
+                <span class="font-mono tabular-nums text-on-surface font-semibold">126</span>
+              </li>
+              <li class="flex items-center justify-between gap-4">
+                <span class="inline-flex items-center gap-2 text-on-surface"><span class="w-2.5 h-2.5 rounded-badge bg-danger"></span>Overdue</span>
+                <span class="font-mono tabular-nums text-danger font-semibold">18</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- Full-Width Property Ledger & Defaulter Table -->
+      <section id="property-ledger" class="bg-surface border border-border-hairline rounded-md overflow-hidden shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)]">
+        <div class="px-7 py-5 border-b border-border-hairline flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-6 border-b md:border-b-0 border-border-hairline pb-3 md:pb-0">
+            <button type="button" onclick="filterTable(&#39;all&#39;)" id="flt-all" class="pb-1 border-b-2 border-primary text-primary font-label text-label-lg">All (4)</button>
+            <button type="button" onclick="filterTable(&#39;paid&#39;)" id="flt-paid" class="pb-1 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Paid</button>
+            <button type="button" onclick="filterTable(&#39;pending&#39;)" id="flt-pending" class="pb-1 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Pending</button>
+            <button type="button" onclick="filterTable(&#39;overdue&#39;)" id="flt-overdue" class="pb-1 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Overdue</button>
+          </div>
+          <input type="search" id="ledger-search" oninput="searchTable(this.value)" placeholder="Search Property ID or owner..." class="w-full md:w-72 px-3.5 py-2 rounded-sm bg-canvas border border-border-hairline text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-recessed border-b border-border-hairline">
+                <th scope="col" class="px-6 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Property ID</th>
+                <th scope="col" class="px-6 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Owner Name</th>
+                <th scope="col" class="px-6 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Ward</th>
+                <th scope="col" class="px-6 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Status</th>
+                <th scope="col" class="px-6 py-3 text-right font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Payable</th>
+                <th scope="col" class="px-6 py-3 text-right font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body" class="divide-y divide-border-hairline">
+              <tr data-status="overdue" class="hover:bg-canvas transition-colors duration-state-change">
+                <td class="px-6 py-4 font-mono text-mono-md text-on-surface tabular-nums">SJC-2026-004</td>
+                <td class="px-6 py-4 font-body text-body-md text-on-surface">Ramesh Gowda</td>
+                <td class="px-6 py-4 font-body text-body-sm text-on-surface-muted">Ward 04</td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded-badge bg-danger-tint text-danger border border-danger font-label text-label-sm">Defaulter</span></td>
+                <td class="px-6 py-4 text-right font-mono text-mono-md text-danger tabular-nums">₹2,001</td>
+                <td class="px-6 py-4 text-right"><button type="button" onclick="alert(&#39;SMS &amp; e-Notice dispatched to SJC-2026-004.&#39;)" class="px-3 py-1.5 rounded-sm border border-danger/50 text-danger hover:bg-danger-tint font-label text-label-sm">Dispatch Notice</button></td>
+              </tr>
+              <tr data-status="pending" class="hover:bg-canvas transition-colors duration-state-change">
+                <td class="px-6 py-4 font-mono text-mono-md text-on-surface tabular-nums">SJC-2026-002</td>
+                <td class="px-6 py-4 font-body text-body-md text-on-surface">Lakshmi Devi</td>
+                <td class="px-6 py-4 font-body text-body-sm text-on-surface-muted">Ward 02</td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded-badge bg-warning-tint text-warning border border-warning font-label text-label-sm">Pending</span></td>
+                <td class="px-6 py-4 text-right font-mono text-mono-md text-warning tabular-nums">₹1,420</td>
+                <td class="px-6 py-4 text-right"><button type="button" onclick="alert(&#39;Reminder dispatched to SJC-2026-002.&#39;)" class="px-3 py-1.5 rounded-sm border border-border-hairline text-on-surface hover:bg-surface-recessed font-label text-label-sm">Dispatch Notice</button></td>
+              </tr>
+              <tr data-status="paid" class="hover:bg-canvas transition-colors duration-state-change">
+                <td class="px-6 py-4 font-mono text-mono-md text-on-surface tabular-nums">SJC-2026-001</td>
+                <td class="px-6 py-4 font-body text-body-md text-on-surface">Venkatesh Murthy</td>
+                <td class="px-6 py-4 font-body text-body-sm text-on-surface-muted">Ward 01</td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded-badge bg-success-tint text-success border border-success font-label text-label-sm">Paid</span></td>
+                <td class="px-6 py-4 text-right font-mono text-mono-md text-on-surface tabular-nums">₹1,890</td>
+                <td class="px-6 py-4 text-right"><a href="../payment-vault-receipt/PaymentVaultReceipt.html" class="inline-block px-3 py-1.5 rounded-sm border border-border-hairline text-primary hover:bg-surface-recessed font-label text-label-sm">Receipt</a></td>
+              </tr>
+              <tr data-status="paid" class="hover:bg-canvas transition-colors duration-state-change">
+                <td class="px-6 py-4 font-mono text-mono-md text-on-surface tabular-nums">SJC-2026-009</td>
+                <td class="px-6 py-4 font-body text-body-md text-on-surface">Anitha Kumari</td>
+                <td class="px-6 py-4 font-body text-body-sm text-on-surface-muted">Ward 03</td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded-badge bg-success-tint text-success border border-success font-label text-label-sm">Paid</span></td>
+                <td class="px-6 py-4 text-right font-mono text-mono-md text-on-surface tabular-nums">₹2,415</td>
+                <td class="px-6 py-4 text-right"><a href="../payment-vault-receipt/PaymentVaultReceipt.html" class="inline-block px-3 py-1.5 rounded-sm border border-border-hairline text-primary hover:bg-surface-recessed font-label text-label-sm">Receipt</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function filterTable(status) {
+      ['all', 'paid', 'pending', 'overdue'].forEach(s => {
+        const btn = document.getElementById('flt-' + s);
+        if (s === status) {
+          btn.classList.add('border-primary', 'text-primary');
+          btn.classList.remove('border-transparent', 'text-on-surface-muted');
+        } else {
+          btn.classList.remove('border-primary', 'text-primary');
+          btn.classList.add('border-transparent', 'text-on-surface-muted');
+        }
+      });
+      document.querySelectorAll('#ledger-body tr').forEach(tr => {
+        tr.hidden = (status !== 'all' && tr.dataset.status !== status);
+      });
+    }
+    function searchTable(q) {
+      const term = q.toLowerCase();
+      document.querySelectorAll('#ledger-body tr').forEach(tr => {
+        tr.hidden = !tr.textContent.toLowerCase().includes(term);
+      });
+    }
+  </script>
+
+
+</body></html>

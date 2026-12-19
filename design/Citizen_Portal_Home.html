@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRAMA NIDHI — Citizen Portal Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4ec7c2a41638d5db===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8F6F1',
+        'surface': '#FFFFFF',
+        'surface-recessed': '#EFECE4',
+        'border-hairline': '#DDD7CA',
+        'obsidian': '#141615',
+        'on-obsidian': '#F5F2EA',
+        'on-obsidian-muted': '#B5B0A4',
+        'primary': '#124236',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0D3128',
+        'gold-light': '#855E1B',
+        'gold-dark': '#C69F4E',
+        'gold-wash': '#F6F0E1',
+        'on-surface': '#141615',
+        'on-surface-muted': '#4E5552',
+        'tertiary-ink': '#767C79',
+        'success': '#124236',
+        'success-tint': '#E7F2EE',
+        'warning': '#A16207',
+        'warning-tint': '#FEF6E4',
+        'danger': '#9E2A2B',
+        'danger-tint': '#FBECEC',
+      },
+      borderRadius: {
+        'badge': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'eyebrow': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '57px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'eyebrow': ['11px', { lineHeight: '16px', letterSpacing: '0.14em', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '25px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '0em', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Sans+Kannada:wght@400;600&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .editorial-grid-bg {
+      background-image: linear-gradient(to right, rgba(221, 215, 202, 0.35) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(221, 215, 202, 0.35) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-gold-wash selection:text-primary">
+  <div class="min-h-screen flex flex-col relative">
+    <!-- Shared Sticky Translucent Alabaster Navbar -->
+    <header class="sticky top-0 z-40 bg-canvas/95 border-b border-border-hairline">
+      <div class="max-w-[1280px] mx-auto px-8 h-16 flex items-center justify-between gap-6">
+        <a href="../citizen-portal-home/CitizenPortalHome.html" class="flex items-center gap-3 shrink-0">
+          <svg class="w-7 h-7 text-primary" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 24h20M6 21h16M8 10v11M14 10v11M20 10v11M4 10l10-6 10 6H4z"></path>
+            <circle cx="14" cy="7" r="1" fill="#855E1B" stroke="none"></circle>
+          </svg>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-semibold tracking-wider text-on-surface">GRAMA NIDHI <span class="text-gold-light">//</span> DIGITAL TAX OS</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 h-full">
+          <a href="../citizen-portal-home/CitizenPortalHome.html" class="relative h-full inline-flex items-center font-label text-label-lg text-primary border-b-2 border-primary">
+            <span data-design-text-token="label-lg">Citizen Portal</span>
+            <span class="ml-1.5 w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+          </a>
+          <a href="../payment-vault-receipt/PaymentVaultReceipt.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-muted hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Payment Vault</span>
+          </a>
+          <a href="../admin-dcb-dashboard/AdminDcbDashboard.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-muted hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Admin Dashboard</span>
+          </a>
+          <a href="../impact-sdg-credits/ImpactSdgCredits.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-muted hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Impact &amp; Credits</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-4 shrink-0">
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center bg-surface-recessed border border-border-hairline rounded-sm p-0.5">
+            <button type="button" onclick="setLang(&#39;en&#39;)" id="lang-en" class="px-2.5 py-1 rounded-badge font-label text-label-sm bg-surface text-on-surface border border-border-hairline">English</button>
+            <button type="button" onclick="setLang(&#39;kn&#39;)" id="lang-kn" class="px-2.5 py-1 rounded-badge font-label text-label-sm text-on-surface-muted hover:text-on-surface" style="font-family: &#39;Noto Sans Kannada&#39;, sans-serif; letter-spacing: 0;">ಕನ್ನಡ</button>
+            <button type="button" onclick="setLang(&#39;hi&#39;)" id="lang-hi" class="px-2.5 py-1 rounded-badge font-label text-label-sm text-on-surface-muted hover:text-on-surface" style="font-family: &#39;Noto Sans Devanagari&#39;, sans-serif; letter-spacing: 0;">हिंदी</button>
+          </div>
+          <div class="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 rounded-badge bg-success-tint border border-success/30 text-success">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-mono-sm">Cloud Ledger Synced</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Minimalist Vertical Editorial Index Rail -->
+    <aside aria-label="Section index" class="fixed right-4 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col items-center gap-4 bg-canvas/95 border border-border-hairline rounded-sm px-2 py-3">
+      <a href="#hero" class="font-mono text-mono-sm text-gold-light font-semibold border-r-2 border-gold-light pr-2">01</a>
+      <a href="#protocol" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface pr-2 transition-colors duration-state-change">02</a>
+      <a href="#comparison" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface pr-2 transition-colors duration-state-change">03</a>
+      <a href="#estimator" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface pr-2 transition-colors duration-state-change">04</a>
+    </aside>
+
+    <main class="flex-1">
+      <!-- 01. Asymmetric 7/5 Editorial Hero -->
+      <section id="hero" class="relative editorial-grid-bg border-b border-border-hairline overflow-hidden">
+        <div aria-hidden="true" class="pointer-events-none select-none absolute -bottom-8 left-6 font-display text-[140px] leading-none font-bold text-on-surface/[0.03] tracking-tight">
+          GRAMA NIDHI
+        </div>
+
+        <div class="max-w-[1280px] mx-auto px-8 py-14 lg:py-20 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left 7 Columns -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <p id="hero-eyebrow" data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-light">
+                DIGITAL PUBLIC INFRASTRUCTURE • ZERO QUEUES • 24/7 ACCESS
+              </p>
+
+              <h1 id="hero-title" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+                Modernizing Gram Panchayat House Tax. Effortlessly.
+              </h1>
+
+              <p id="hero-subtext" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">
+                Eliminate physical Panchayat office queues, manual ledger errors, and daily wage loss. Inspect your Chikkaballapur e-Khata property assessment and settle house tax via UPI in under ninety seconds.
+              </p>
+
+              <!-- Pure Porcelain Lookup Console -->
+              <div class="bg-surface border border-border-hairline border-t-2 border-t-gold-light rounded-md p-6 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)] flex flex-col gap-4">
+                <form onsubmit="event.preventDefault(); goInspect();" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1 flex flex-col gap-1.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Property ID or Aadhaar Last 4 Digits</span>
+                    <input id="lookup-input" type="text" value="SJC-2026-004" placeholder="e.g. SJC-2026-004 or 9053" class="w-full px-3.5 py-2.5 rounded-sm bg-canvas border border-border-hairline text-on-surface font-mono text-mono-md placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                  </label>
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-sm bg-primary text-on-primary border border-primary hover:bg-primary-hover hover:border-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light transition-colors duration-state-change shrink-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Inspect Dues →</span>
+                  </button>
+                </form>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mr-1">Quick Demo:</span>
+                  <button type="button" onclick="selectDemo(&#39;SJC-2026-004&#39;)" class="px-2.5 py-1 rounded-badge bg-danger-tint text-danger border border-danger/40 font-mono text-mono-sm hover:border-danger transition-colors duration-state-change">
+                    Overdue: SJC-2026-004
+                  </button>
+                  <button type="button" onclick="selectDemo(&#39;SJC-2026-002&#39;)" class="px-2.5 py-1 rounded-badge bg-warning-tint text-warning border border-warning/40 font-mono text-mono-sm hover:border-warning transition-colors duration-state-change">
+                    Pending: SJC-2026-002
+                  </button>
+                  <button type="button" onclick="selectDemo(&#39;SJC-2026-001&#39;)" class="px-2.5 py-1 rounded-badge bg-success-tint text-success border border-success/40 font-mono text-mono-sm hover:border-success transition-colors duration-state-change">
+                    Paid: SJC-2026-001
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Columns: Obsidian Charcoal Digital e-Khata Property Bond Card -->
+            <div class="lg:col-span-5">
+              <article data-component-id="card-obsidian" data-component-type="card" data-component-variant="elevated" class="relative bg-obsidian text-on-obsidian border border-gold-dark/40 border-t-2 border-t-gold-dark rounded-md p-7 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.18)] flex flex-col gap-6">
+                <!-- Fine Champagne Gold Corner Rules -->
+                <span aria-hidden="true" class="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-gold-dark/70"></span>
+                <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-gold-dark/70"></span>
+                <span aria-hidden="true" class="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-gold-dark/70"></span>
+                <span aria-hidden="true" class="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-gold-dark/70"></span>
+
+                <header class="flex items-start justify-between gap-4 border-b border-gold-dark/25 pb-5">
+                  <div>
+                    <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-dark block mb-1">DIGITAL e-KHATA PROPERTY BOND</span>
+                    <h2 id="bond-id" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-obsidian tabular-nums">SJC-2026-004</h2>
+                  </div>
+                  <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-badge bg-gold-dark/15 border border-gold-dark/50 text-gold-dark">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2l3 2.5 3.8-.3.9 3.7 3 2.3-1.4 3.6 1.4 3.6-3 2.3-.9 3.7-3.8-.3L12 22l-3-2.5-3.8.3-.9-3.7-3-2.3 1.4-3.6-1.4-3.6 3-2.3.9-3.7 3.8.3L12 2z"></path>
+                      <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified Seal</span>
+                  </div>
+                </header>
+
+                <dl class="grid grid-cols-2 gap-4">
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-obsidian-muted">Property Owner</dt>
+                    <dd id="bond-owner" data-design-text-token="body-md" class="font-body text-body-md font-semibold text-on-obsidian">Ramesh Gowda</dd>
+                  </div>
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-obsidian-muted">Jurisdiction</dt>
+                    <dd id="bond-ward" data-design-text-token="body-md" class="font-body text-body-md text-on-obsidian">Ward 04 • Chikkaballapur</dd>
+                  </div>
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-obsidian-muted">Assessment Class</dt>
+                    <dd id="bond-area" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-obsidian tabular-nums">1,450 sq. ft. (Res)</dd>
+                  </div>
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-obsidian-muted">Ledger Status</dt>
+                    <dd id="bond-status" data-design-text-token="label-sm" class="font-label text-label-sm text-gold-dark">Overdue — 3 Months</dd>
+                  </div>
+                </dl>
+
+                <div class="pt-5 border-t border-gold-dark/25 flex items-end justify-between gap-4">
+                  <div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-obsidian-muted block">Total Payable (Incl. Cess &amp; Penalty)</span>
+                    <p id="bond-amount" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-gold-dark tabular-nums mt-1">₹2,001</p>
+                  </div>
+                  <a href="../property-dues-inspector/PropertyDuesInspector.html" class="px-4 py-2 rounded-sm bg-primary text-on-primary border border-gold-dark/60 hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Open Inspector</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Four-Stage Digital Protocol Strip -->
+      <section id="protocol" class="max-w-[1280px] mx-auto px-8 py-14 border-b border-border-hairline">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-light block mb-2">CITIZEN WORKFLOW</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Four-Stage Digital Protocol</h2>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted max-w-md">
+            Designed for low-friction rural adoption across Chikkaballapur Gram Panchayats with instant cryptographic verification.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="bg-surface border border-border-hairline rounded-md p-6 flex flex-col gap-3 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-gold-light font-semibold">01</span>
+              <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">Property Lookup</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Query e-Khata records instantly using Property ID or masked Aadhaar last 4 digits.</p>
+          </article>
+
+          <article class="bg-surface border border-border-hairline rounded-md p-6 flex flex-col gap-3 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-gold-light font-semibold">02</span>
+              <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18" rx="1"></rect><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="12" y2="16"></line>
+              </svg>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">Automated Assessment</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Transparent base house tax, 5% sanitation cess, and formulaic late-penalty math.</p>
+          </article>
+
+          <article class="bg-surface border border-border-hairline rounded-md p-6 flex flex-col gap-3 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-gold-light font-semibold">03</span>
+              <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">Instant UPI Settlement</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Zero-fee BHIM/UPI QR or UPI ID settlement directly into the Panchayat treasury.</p>
+          </article>
+
+          <article class="bg-surface border border-border-hairline rounded-md p-6 flex flex-col gap-3 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-gold-light font-semibold">04</span>
+              <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">Verifiable e-Receipt</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tamper-evident e-Khata voucher with unique transaction hash and QR seal.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03. Legacy Paper Registers vs Grama Nidhi Digital Workflow -->
+      <section id="comparison" class="max-w-[1280px] mx-auto px-8 py-14 border-b border-border-hairline">
+        <div class="mb-8">
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-light block mb-2">STRUCTURAL SHIFT</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Legacy Paper Registers vs. Grama Nidhi Digital Workflow</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <article class="bg-surface-recessed border border-border-hairline rounded-md p-7 flex flex-col gap-4 h-full">
+            <div class="flex items-center justify-between border-b border-border-hairline pb-3">
+              <h3 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">Legacy Paper Registers</h3>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-badge bg-danger-tint text-danger border border-danger/40 font-label text-label-sm">Manual Overhead</span>
+            </div>
+            <ul class="flex flex-col gap-3 text-body-md text-on-surface-muted">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-danger mt-0.5">×</span>
+                <span>Half-day travel to Panchayat office resulting in ₹500–₹800 daily wage loss.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-danger mt-0.5">×</span>
+                <span>Opaque manual penalty calculations and handwritten receipt books.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-danger mt-0.5">×</span>
+                <span>Delayed DCB reconciliation and 15–20% administrative collection overhead.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="bg-surface border border-border-hairline border-t-2 border-t-primary rounded-md p-7 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)] flex flex-col gap-4 h-full">
+            <div class="flex items-center justify-between border-b border-border-hairline pb-3">
+              <h3 data-design-text-token="headline-md" class="font-body text-headline-md text-primary">Grama Nidhi Digital Workflow</h3>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-badge bg-success-tint text-success border border-success font-label text-label-sm">Verified Protocol</span>
+            </div>
+            <ul class="flex flex-col gap-3 text-body-md text-on-surface">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-primary mt-0.5">✓</span>
+                <span>24/7 citizen self-service in English, Kannada, and Hindi from any mobile device.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-primary mt-0.5">✓</span>
+                <span>Deterministic 5% cess &amp; 2% monthly penalty math with instant UPI e-Receipt.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-primary mt-0.5">✓</span>
+                <span>Real-time ward-level Demand, Collection &amp; Balance (DCB) command ledger.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04. Porcelain Household Wage-Savings Estimator -->
+      <section id="estimator" class="max-w-[1280px] mx-auto px-8 py-14">
+        <article class="bg-surface border border-border-hairline border-t-2 border-t-gold-light rounded-md p-8 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-light">CITIZEN ECONOMIC IMPACT</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Household Wage-Savings Estimator</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose">
+                Estimate annual household savings across Chikkaballapur wards by eliminating in-person Panchayat visits, transit fares, and lost daily agricultural or trade wages.
+              </p>
+              <div class="pt-2">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="visit-slider" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Households Settling Digitally</label>
+                  <span id="slider-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">250 Households</span>
+                </div>
+                <input id="visit-slider" type="range" min="50" max="1000" step="50" value="250" oninput="updateSavings(this.value)" class="w-full accent-primary cursor-pointer">
+                <div class="flex justify-between font-mono text-mono-sm text-on-surface-muted mt-1">
+                  <span>50</span>
+                  <span>500</span>
+                  <span>1,000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-gold-wash border border-gold-light/30 rounded-md p-6 flex flex-col gap-4">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold-light uppercase">Projected Community Wage &amp; Transit Saved</span>
+                <p id="savings-total" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums mt-1">₹1,62,500 / yr</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4 pt-3 border-t border-gold-light/25">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted block">Per Household</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">₹650 saved</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted block">Work Hours Reclaimed</span>
+                  <span id="hours-saved" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1,000 hrs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const demos = {
+      'SJC-2026-004': { owner: 'Ramesh Gowda', ward: 'Ward 04 • Chikkaballapur', area: '1,450 sq. ft. (Res)', status: 'Overdue — 3 Months', amount: '₹2,001' },
+      'SJC-2026-002': { owner: 'Lakshmi Devi', ward: 'Ward 02 • Nandi Cross', area: '1,100 sq. ft. (Res)', status: 'Pending Dues', amount: '₹1,420' },
+      'SJC-2026-001': { owner: 'Venkatesh Murthy', ward: 'Ward 01 • Fort Road', area: '1,800 sq. ft. (Com)', status: 'Paid / Verified', amount: '₹0' }
+    };
+    function selectDemo(id) {
+      document.getElementById('lookup-input').value = id;
+      const d = demos[id];
+      if (!d) return;
+      document.getElementById('bond-id').textContent = id;
+      document.getElementById('bond-owner').textContent = d.owner;
+      document.getElementById('bond-ward').textContent = d.ward;
+      document.getElementById('bond-area').textContent = d.area;
+      document.getElementById('bond-status').textContent = d.status;
+      document.getElementById('bond-amount').textContent = d.amount;
+    }
+    function goInspect() {
+      window.location.href = '../property-dues-inspector/PropertyDuesInspector.html';
+    }
+    function updateSavings(val) {
+      const n = Number(val);
+      document.getElementById('slider-count').textContent = n.toLocaleString('en-IN') + ' Households';
+      document.getElementById('savings-total').textContent = '₹' + (n * 650).toLocaleString('en-IN') + ' / yr';
+      document.getElementById('hours-saved').textContent = (n * 4).toLocaleString('en-IN') + ' hrs';
+    }
+    function setLang(lang) {
+      const copy = {
+        en: {
+          title: 'Modernizing Gram Panchayat House Tax. Effortlessly.',
+          sub: 'Eliminate physical Panchayat office queues, manual ledger errors, and daily wage loss. Inspect your Chikkaballapur e-Khata property assessment and settle house tax via UPI in under ninety seconds.'
+        },
+        kn: {
+          title: 'ಗ್ರಾಮ ಪಂಚಾಯತ್ ಮನೆ ತೆರಿಗೆ ಪಾವತಿ ಈಗ ಸರಳ ಮತ್ತು ಪಾರದರ್ಶಕ.',
+          sub: 'ಸರತಿ ಸಾಲು ಮತ್ತು ದಿನಗೂಲಿ ನಷ್ಟವಿಲ್ಲದೆ ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಇ-ಖಾತಾ ಆಸ್ತಿ ತೆರಿಗೆಯನ್ನು ಯುಪಿಐ ಮೂಲಕ 90 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಪಾವತಿಸಿ.'
+        },
+        hi: {
+          title: 'ग्राम पंचायत गृह कर का आधुनिक और सरल डिजिटल भुगतान।',
+          sub: 'कतारों और दैनिक मजदूरी के नुकसान से बचें। चिक्कबल्लापुर ई-खाता संपत्ति कर की जांच करें और यूपीआई से तुरंत भुगतान करें।'
+        }
+      };
+      const t = copy[lang] || copy.en;
+      document.getElementById('hero-title').textContent = t.title;
+      document.getElementById('hero-subtext').textContent = t.sub;
+      ['en', 'kn', 'hi'].forEach(l => {
+        const btn = document.getElementById('lang-' + l);
+        if (l === lang) {
+          btn.classList.add('bg-surface', 'text-on-surface', 'border', 'border-border-hairline');
+          btn.classList.remove('text-on-surface-muted');
+        } else {
+          btn.classList.remove('bg-surface', 'text-on-surface', 'border', 'border-border-hairline');
+          btn.classList.add('text-on-surface-muted');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRAMA NIDHI — Sandbox Payment Vault &amp; Official e-Receipt Voucher</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4ec7c2a41638d5db===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8F6F1',
+        'surface': '#FFFFFF',
+        'surface-recessed': '#EFECE4',
+        'border-hairline': '#DDD7CA',
+        'obsidian': '#141615',
+        'on-obsidian': '#F5F2EA',
+        'on-obsidian-muted': '#B5B0A4',
+        'primary': '#124236',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0D3128',
+        'gold-light': '#855E1B',
+        'gold-dark': '#C69F4E',
+        'gold-wash': '#F6F0E1',
+        'on-surface': '#141615',
+        'on-surface-muted': '#4E5552',
+        'tertiary-ink': '#767C79',
+        'success': '#124236',
+        'success-tint': '#E7F2EE',
+        'warning': '#A16207',
+        'warning-tint': '#FEF6E4',
+        'danger': '#9E2A2B',
+        'danger-tint': '#FBECEC',
+      },
+      borderRadius: {
+        'badge': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'eyebrow': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '57px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'eyebrow': ['11px', { lineHeight: '16px', letterSpacing: '0.14em', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '25px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '0em', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Sans+Kannada:wght@400;600&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-gold-wash selection:text-primary">
+  <div class="min-h-screen flex flex-col relative">
+    <!-- Shared Sticky Translucent Alabaster Navbar -->
+    <header class="sticky top-0 z-40 bg-canvas/95 border-b border-border-hairline">
+      <div class="max-w-[1280px] mx-auto px-8 h-16 flex items-center justify-between gap-6">
+        <a href="../citizen-portal-home/CitizenPortalHome.html" class="flex items-center gap-3 shrink-0">
+          <svg class="w-7 h-7 text-primary" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 24h20M6 21h16M8 10v11M14 10v11M20 10v11M4 10l10-6 10 6H4z"></path>
+            <circle cx="14" cy="7" r="1" fill="#855E1B" stroke="none"></circle>
+          </svg>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-semibold tracking-wider text-on-surface">GRAMA NIDHI <span class="text-gold-light">//</span> DIGITAL TAX OS</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 h-full">
+          <a href="../citizen-portal-home/CitizenPortalHome.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-muted hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Citizen Portal</span>
+          </a>
+          <a href="../payment-vault-receipt/PaymentVaultReceipt.html" class="relative h-full inline-flex items-center font-label text-label-lg text-primary border-b-2 border-primary">
+            <span data-design-text-token="label-lg">Payment Vault</span>
+            <span class="ml-1.5 w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+          </a>
+          <a href="../admin-dcb-dashboard/AdminDcbDashboard.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-muted hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Admin Dashboard</span>
+          </a>
+          <a href="../impact-sdg-credits/ImpactSdgCredits.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-muted hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Impact &amp; Credits</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-4 shrink-0">
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center bg-surface-recessed border border-border-hairline rounded-sm p-0.5">
+            <button type="button" class="px-2.5 py-1 rounded-badge font-label text-label-sm bg-surface text-on-surface border border-border-hairline">English</button>
+            <button type="button" class="px-2.5 py-1 rounded-badge font-label text-label-sm text-on-surface-muted hover:text-on-surface" style="font-family: &#39;Noto Sans Kannada&#39;, sans-serif; letter-spacing: 0;">ಕನ್ನಡ</button>
+            <button type="button" class="px-2.5 py-1 rounded-badge font-label text-label-sm text-on-surface-muted hover:text-on-surface" style="font-family: &#39;Noto Sans Devanagari&#39;, sans-serif; letter-spacing: 0;">हिंदी</button>
+          </div>
+          <div class="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 rounded-badge bg-success-tint border border-success/30 text-success">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-mono-sm">Cloud Ledger Synced</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Minimalist Vertical Editorial Index Rail -->
+    <aside aria-label="Section index" class="fixed right-4 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col items-center gap-4 bg-canvas/95 border border-border-hairline rounded-sm px-2 py-3">
+      <a href="#sandbox-banner" class="font-mono text-mono-sm text-gold-light font-semibold border-r-2 border-gold-light pr-2">01</a>
+      <a href="#payment-terminal" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface pr-2 transition-colors duration-state-change">02</a>
+      <a href="#official-voucher" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface pr-2 transition-colors duration-state-change">03</a>
+      <a href="#official-voucher" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface pr-2 transition-colors duration-state-change">04</a>
+    </aside>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 py-10 flex flex-col gap-8">
+      <!-- Sandbox Simulation Banner + Property Switcher -->
+      <section id="sandbox-banner" class="bg-gold-wash border border-gold-light/40 rounded-md px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-gold-light shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><circle cx="12" cy="16" r="0.5" fill="currentColor"></circle>
+          </svg>
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sandbox Simulation — Community Prototype</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Simulated UPI treasury gateway for SJCIT Community Project demonstration.</p>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2.5 shrink-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Property Switcher:</span>
+          <select id="prop-switcher" onchange="switchProperty(this.value)" class="px-3 py-1.5 rounded-sm bg-surface border border-border-hairline font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="SJC-2026-004">SJC-2026-004 — ₹2,001 (Overdue)</option>
+            <option value="SJC-2026-002">SJC-2026-002 — ₹1,420 (Pending)</option>
+            <option value="SJC-2026-001">SJC-2026-001 — ₹1,890 (Paid)</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Balanced 50/50 Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <!-- Left Porcelain Card: Payment Terminal -->
+        <section id="payment-terminal" class="bg-surface border border-border-hairline border-t-2 border-t-primary rounded-md p-7 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)] flex flex-col gap-6">
+          <header>
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-light block mb-1">SOVEREIGN PAYMENT TERMINAL</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Authorize Settlement</h1>
+          </header>
+
+          <!-- Underline Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Payment methods" class="flex items-center gap-6 border-b border-border-hairline">
+              <button type="button" role="tab" id="tab-qr" aria-selected="true" onclick="switchPayTab(&#39;qr&#39;)" class="pb-3 border-b-2 border-primary text-primary font-label text-label-lg">UPI QR</button>
+              <button type="button" role="tab" id="tab-upi" aria-selected="false" onclick="switchPayTab(&#39;upi&#39;)" class="pb-3 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">UPI ID</button>
+              <button type="button" role="tab" id="tab-card" aria-selected="false" onclick="switchPayTab(&#39;card&#39;)" class="pb-3 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Debit / Credit Card</button>
+            </div>
+
+            <!-- Panel: UPI QR -->
+            <div id="panel-qr" role="tabpanel" class="pt-6 flex flex-col items-center gap-4">
+              <div class="p-4 bg-canvas border border-gold-light rounded-md">
+                <svg class="w-44 h-44 text-primary" viewBox="0 0 120 120" fill="none" aria-label="Deep Cypress UPI QR Code">
+                  <rect x="6" y="6" width="32" height="32" stroke="currentColor" stroke-width="4"></rect>
+                  <rect x="14" y="14" width="16" height="16" fill="currentColor"></rect>
+                  <rect x="82" y="6" width="32" height="32" stroke="currentColor" stroke-width="4"></rect>
+                  <rect x="90" y="14" width="16" height="16" fill="currentColor"></rect>
+                  <rect x="6" y="82" width="32" height="32" stroke="currentColor" stroke-width="4"></rect>
+                  <rect x="14" y="90" width="16" height="16" fill="currentColor"></rect>
+                  <rect x="48" y="10" width="8" height="8" fill="currentColor"></rect>
+                  <rect x="62" y="10" width="8" height="8" fill="#855E1B"></rect>
+                  <rect x="48" y="24" width="14" height="8" fill="currentColor"></rect>
+                  <rect x="10" y="48" width="16" height="8" fill="currentColor"></rect>
+                  <rect x="34" y="48" width="10" height="22" fill="currentColor"></rect>
+                  <rect x="52" y="48" width="16" height="16" fill="#855E1B"></rect>
+                  <rect x="76" y="48" width="14" height="10" fill="currentColor"></rect>
+                  <rect x="98" y="48" width="12" height="24" fill="currentColor"></rect>
+                  <rect x="50" y="76" width="20" height="8" fill="currentColor"></rect>
+                  <rect x="78" y="76" width="12" height="14" fill="currentColor"></rect>
+                  <rect x="50" y="96" width="14" height="14" fill="currentColor"></rect>
+                  <rect x="74" y="98" width="16" height="12" fill="#855E1B"></rect>
+                  <rect x="98" y="96" width="12" height="14" fill="currentColor"></rect>
+                </svg>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">
+                Scan with BHIM, PhonePe, or Google Pay • Merchant: <span class="font-mono text-on-surface">chikkaballapur.gp@sbi</span>
+              </p>
+            </div>
+
+            <!-- Panel: UPI ID -->
+            <div id="panel-upi" role="tabpanel" hidden class="pt-6 flex flex-col gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Enter Verified UPI Handle</span>
+                <input id="upi-input" type="text" value="ramesh.gowda@okaxis" oninput="validateUpi(this.value)" class="w-full px-3.5 py-2.5 rounded-sm bg-canvas border border-border-hairline font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <span id="upi-status" class="font-body text-body-sm text-success">Valid UPI format — ready for collect request</span>
+              </label>
+            </div>
+
+            <!-- Panel: Card -->
+            <div id="panel-card" role="tabpanel" hidden class="pt-6 flex flex-col gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">RuPay / Debit / Credit Card Number</span>
+                <input type="text" value="6074 8812 4091 2201" class="w-full px-3.5 py-2.5 rounded-sm bg-canvas border border-border-hairline font-mono text-mono-md text-on-surface">
+              </label>
+              <div class="grid grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Expiry</span>
+                  <input type="text" value="08/29" class="w-full px-3.5 py-2.5 rounded-sm bg-canvas border border-border-hairline font-mono text-mono-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">CVV</span>
+                  <input type="password" value="412" class="w-full px-3.5 py-2.5 rounded-sm bg-canvas border border-border-hairline font-mono text-mono-md text-on-surface">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button id="pay-btn" type="button" onclick="authorizePayment()" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-primary text-on-primary border border-primary hover:bg-primary-hover hover:border-gold-light font-label text-label-lg transition-colors duration-state-change">
+            <span id="pay-btn-label" data-design-text-token="label-lg">Authorize &amp; Pay ₹2,001</span>
+          </button>
+        </section>
+
+        <!-- Right Porcelain Card: Sovereign Treasury Official e-Receipt Voucher -->
+        <section id="official-voucher" class="relative bg-surface border-2 border-border-hairline rounded-md p-7 shadow-[0_16px_40px_-12px_rgba(20,22,21,0.08)]">
+          <div class="border border-gold-light/40 rounded-sm p-6 relative overflow-hidden">
+            <!-- Burnished Gold Circular Medallion Watermark -->
+            <svg aria-hidden="true" class="pointer-events-none absolute right-6 top-20 w-36 h-36 text-gold-light/10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="50" cy="50" r="44"></circle>
+              <circle cx="50" cy="50" r="36" stroke-dasharray="3 3"></circle>
+              <path d="M50 18l8 16 18 2-13 12 3 18-16-8-16 8 3-18-13-12 18-2z"></path>
+            </svg>
+
+            <header class="flex items-start justify-between gap-4 border-b border-border-hairline pb-4 mb-5 relative z-10">
+              <div>
+                <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-light block mb-1">GOVERNMENT OF KARNATAKA • CHIKKABALLAPUR</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Official Gram Panchayat e-Receipt</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">e-Khata Digital Treasury Voucher</p>
+              </div>
+              <span id="voucher-badge" class="px-2.5 py-0.5 rounded-badge bg-success-tint text-success border border-success font-label text-label-sm shrink-0">Verified Voucher</span>
+            </header>
+
+            <dl class="grid grid-cols-2 gap-4 text-body-sm pb-5 border-b border-border-hairline relative z-10">
+              <div>
+                <dt class="text-on-surface-muted">Transaction Hash</dt>
+                <dd id="txn-hash" class="font-mono text-mono-sm text-on-surface tabular-nums mt-0.5">TXN-GN26-482910</dd>
+              </div>
+              <div>
+                <dt class="text-on-surface-muted">Timestamp</dt>
+                <dd id="txn-time" class="font-mono text-mono-sm text-on-surface tabular-nums mt-0.5">11 Dec 2026, 17:43 IST</dd>
+              </div>
+              <div>
+                <dt class="text-on-surface-muted">Property ID</dt>
+                <dd id="voucher-prop" class="font-mono text-mono-sm text-on-surface tabular-nums mt-0.5">SJC-2026-004</dd>
+              </div>
+              <div>
+                <dt class="text-on-surface-muted">Assessee</dt>
+                <dd id="voucher-owner" class="font-body text-body-sm font-semibold text-on-surface mt-0.5">Ramesh Gowda</dd>
+              </div>
+            </dl>
+
+            <div class="py-4 border-b border-border-hairline flex flex-col gap-2 text-body-sm relative z-10">
+              <div class="flex justify-between">
+                <span class="text-on-surface-muted">Base House Tax</span>
+                <span id="v-base" class="font-mono tabular-nums text-on-surface">₹1,800</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-muted">5% Sanitation &amp; Water Cess</span>
+                <span id="v-cess" class="font-mono tabular-nums text-on-surface">₹90</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-muted">Late Penalty (2% / mo)</span>
+                <span id="v-pen" class="font-mono tabular-nums text-on-surface">₹111</span>
+              </div>
+              <div class="pt-2 border-t border-border-hairline flex justify-between items-baseline">
+                <span class="font-label text-label-lg text-on-surface">Total Settled</span>
+                <span id="v-total" class="font-mono text-mono-lg text-primary tabular-nums">₹2,001</span>
+              </div>
+            </div>
+
+            <div class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+              <div class="flex items-center gap-3">
+                <svg class="w-12 h-12 text-primary border border-border-hairline p-1 rounded-badge" viewBox="0 0 36 36" fill="none" aria-label="Verification QR">
+                  <rect x="2" y="2" width="10" height="10" stroke="currentColor" stroke-width="2"></rect>
+                  <rect x="24" y="2" width="10" height="10" stroke="currentColor" stroke-width="2"></rect>
+                  <rect x="2" y="24" width="10" height="10" stroke="currentColor" stroke-width="2"></rect>
+                  <rect x="16" y="16" width="6" height="6" fill="#855E1B"></rect>
+                  <rect x="24" y="24" width="8" height="8" fill="currentColor"></rect>
+                </svg>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Digitally signed by<br>Chikkaballapur GP Ledger</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button type="button" onclick="alert(&#39;Voucher PDF queued in browser print dialog.&#39;)" class="px-3.5 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm transition-colors duration-state-change">Download Receipt</button>
+                <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-sm border border-border-hairline text-on-surface hover:bg-surface-recessed font-label text-label-sm transition-colors duration-state-change">Print Official Voucher</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const propData = {
+      'SJC-2026-004': { owner: 'Ramesh Gowda', base: '₹1,800', cess: '₹90', pen: '₹111', total: '₹2,001' },
+      'SJC-2026-002': { owner: 'Lakshmi Devi', base: '₹1,352', cess: '₹68', pen: '₹0', total: '₹1,420' },
+      'SJC-2026-001': { owner: 'Venkatesh Murthy', base: '₹1,800', cess: '₹90', pen: '₹0', total: '₹1,890' }
+    };
+    function switchProperty(id) {
+      const p = propData[id];
+      document.getElementById('voucher-prop').textContent = id;
+      document.getElementById('voucher-owner').textContent = p.owner;
+      document.getElementById('v-base').textContent = p.base;
+      document.getElementById('v-cess').textContent = p.cess;
+      document.getElementById('v-pen').textContent = p.pen;
+      document.getElementById('v-total').textContent = p.total;
+      document.getElementById('pay-btn-label').textContent = 'Authorize & Pay ' + p.total;
+    }
+    function switchPayTab(tab) {
+      ['qr', 'upi', 'card'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const pnl = document.getElementById('panel-' + t);
+        if (t === tab) {
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('border-primary', 'text-primary');
+          btn.classList.remove('border-transparent', 'text-on-surface-muted');
+          pnl.hidden = false;
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          btn.classList.remove('border-primary', 'text-primary');
+          btn.classList.add('border-transparent', 'text-on-surface-muted');
+          pnl.hidden = true;
+        }
+      });
+    }
+    function validateUpi(val) {
+      const el = document.getElementById('upi-status');
+      if (val.includes('@') && val.length > 4) {
+        el.textContent = 'Valid UPI format — ready for collect request';
+        el.className = 'font-body text-body-sm text-success';
+      } else {
+        el.textContent = 'Enter a valid UPI ID (e.g. name@bank)';
+        el.className = 'font-body text-body-sm text-danger';
+      }
+    }
+    function authorizePayment() {
+      const rand = Math.floor(100000 + Math.random() * 899999);
+      document.getElementById('txn-hash').textContent = 'TXN-GN26-' + rand;
+      document.getElementById('voucher-badge').textContent = 'Settled & Verified';
+      document.getElementById('pay-btn-label').textContent = 'Payment Authorized ✓';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-recessed: #F7F8F8;
+  --color-border-hairline: #E2E6E4;
+  --color-border-strong: #CBD2CE;
+  --color-obsidian: #111815;
+  --color-on-obsidian: #FFFFFF;
+  --color-on-obsidian-muted: #64706A;
+  --color-primary: #0F3D31;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #0A2A22;
+  --color-gold-light: #855E1B;
+  --color-gold-dark: #B88C32;
+  --color-gold-wash: #FAF6EC;
+  --color-on-surface: #111815;
+  --color-on-surface-muted: #4B5550;
+  --color-tertiary-ink: #64706A;
+  --color-success: #0F3D31;
+  --color-success-tint: #EEF6F3;
+  --color-warning: #9A5B06;
+  --color-warning-tint: #FEF7E6;
+  --color-danger: #9E2A2B;
+  --color-danger-tint: #FDF2F2;
+
+  --radius-badge: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-eyebrow: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Native Indic script typography & ligature safety */
+[data-lang="kn"] {
+  font-family: "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
+}
+
+[data-lang="kn"] .font-display,
+[data-lang="kn"] .font-headline,
+[data-lang="kn"] .font-body,
+[data-lang="kn"] .font-label,
+[data-lang="kn"] .font-eyebrow {
+  font-family: "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
+}
+
+[data-lang="hi"] {
+  font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+}
+
+[data-lang="hi"] .font-display,
+[data-lang="hi"] .font-headline,
+[data-lang="hi"] .font-body,
+[data-lang="hi"] .font-label,
+[data-lang="hi"] .font-eyebrow {
+  font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+}
+
+[data-lang="kn"] .indic-safe,
+[data-lang="hi"] .indic-safe {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  line-height: 1.45 !important;
+}
+
+/* Zero generic blue focus rings or range accents */
+*:focus-visible {
+  outline: 2px solid #855E1B;
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  accent-color: #0F3D31;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: clamp(2.125rem, 3.6vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .text-headline-lg {
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  .text-headline-md {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  .text-eyebrow {
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+  }
+
+  .text-body-md {
+    font-size: 15px;
+    line-height: 25px;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+
+  .text-body-sm {
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+
+  .text-label-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.02em;
+    font-weight: 500;
+  }
+
+  .text-mono-lg {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+
+  .text-mono-md {
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+
+  .text-mono-sm {
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+}
+
+/* Crisp Architectural Grid on Pure White */
+.editorial-grid-bg {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, rgba(226, 230, 228, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 230, 228, 0.55) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* 60fps CSS-variable whisper-soft radial sheen calibrated for Pure White (#FFFFFF) */
+.sheen-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(184, 140, 50, 0.07),
+    rgba(15, 61, 49, 0.04) 44%,
+    transparent 72%
+  );
+  z-index: 1;
+}
+
+.sheen-card:hover::before {
+  opacity: 1;
+}
+
+/* Clean dark-on-white Official e-Receipt Print Rules */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  header,
+  aside,
+  nav,
+  canvas,
+  #sandbox-banner,
+  #payment-terminal,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #FFFFFF !important;
+    color: #111815 !important;
+  }
+
+  #official-voucher {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    border: 2px solid #111815 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #111815 !important;
+  }
+}

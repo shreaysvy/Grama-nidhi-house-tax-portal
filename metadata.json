@@ -1,0 +1,6 @@
+{
+  "name": "GRAMA NIDHI — Digital Tax OS",
+  "description": "Civic digital public infrastructure for Chikkaballapur Gram Panchayat house tax assessment, UPI settlement, e-Khata receipts, and real-time DCB governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
